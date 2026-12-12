@@ -1,7 +1,7 @@
 # AI Friendly — MCP Server Container
 # Streamable HTTP MCP server with API key authentication
 
-FROM node:24.22.1-alpine AS base
+FROM node:26.15.0-alpine AS base
 
 WORKDIR /app
 

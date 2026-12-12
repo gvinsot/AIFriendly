@@ -1,7 +1,7 @@
 # AI Friendly — Worker Container
 # Runs scheduled site analyses and 60-day cleanup
 
-FROM node:24.22.1-alpine AS base
+FROM node:26.15.0-alpine AS base
 
 WORKDIR /app
 
