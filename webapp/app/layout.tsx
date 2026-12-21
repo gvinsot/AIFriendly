@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Mono, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import { I18nProvider } from "@/lib/i18n/context";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+// Hacker theme: monospace body text, JetBrains Mono for headings & code.
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-display",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
   variable: "--font-sans",
 });
 
@@ -59,7 +55,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`scroll-smooth ${cormorant.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`scroll-smooth ${plexMono.variable} ${jetbrainsMono.variable}`}>
       <body className="font-sans antialiased min-h-screen bg-luxe-bg text-luxe-fg">
         <I18nProvider>
           {children}

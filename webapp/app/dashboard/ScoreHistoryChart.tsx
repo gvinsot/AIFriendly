@@ -14,15 +14,16 @@ import {
 import type { LegendPayload } from "recharts";
 import { useI18n } from "@/lib/i18n/context";
 
+// Neon terminal palette (hacker theme) — distinct hues for multi-site lines
 const COLORS = [
-  "#8b5cf6", // violet
-  "#0ea5e9", // sky
-  "#f59e0b", // amber
-  "#10b981", // emerald
-  "#ef4444", // red
-  "#6366f1", // indigo
-  "#ec4899", // pink
-  "#14b8a6", // teal
+  "#00ff41", // phosphor green
+  "#00e5ff", // neon cyan
+  "#ffb000", // amber
+  "#ff2bd6", // magenta
+  "#ff3b3b", // red
+  "#b388ff", // lavender
+  "#f4ff52", // acid yellow
+  "#e8ffe8", // pale white
 ];
 
 interface ScoreHistoryChartProps {
@@ -61,10 +62,10 @@ export function ScoreHistoryChart({ data, siteNames }: ScoreHistoryChartProps) {
       </div>
       <ResponsiveContainer width="100%" height={300}>
         <LineChart data={data} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.2)" />
+          <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,255,65,0.12)" />
           <XAxis
             dataKey="date"
-            tick={{ fontSize: 12, fill: "#94a3b8" }}
+            tick={{ fontSize: 12, fill: "#6fae80" }}
             tickFormatter={(v: string) => {
               const [, m, d] = v.split("-");
               return `${d}/${m}`;
@@ -72,15 +73,15 @@ export function ScoreHistoryChart({ data, siteNames }: ScoreHistoryChartProps) {
           />
           <YAxis
             domain={[0, 10]}
-            tick={{ fontSize: 12, fill: "#94a3b8" }}
+            tick={{ fontSize: 12, fill: "#6fae80" }}
             tickFormatter={(v: number) => `${v}/10`}
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: "rgba(15,23,42,0.9)",
-              border: "1px solid rgba(148,163,184,0.3)",
-              borderRadius: "8px",
-              color: "#e2e8f0",
+              backgroundColor: "rgba(3,8,5,0.95)",
+              border: "1px solid rgba(0,255,65,0.4)",
+              borderRadius: "2px",
+              color: "#c6f7d0",
               fontSize: 13,
             }}
             formatter={((value: number) => [`${value}/10`, undefined]) as never}

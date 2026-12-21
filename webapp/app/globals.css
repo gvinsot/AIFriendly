@@ -3,48 +3,74 @@
 @tailwind utilities;
 
 :root {
-  /* Modern dark theme (default) — accent cyan/sky */
-  --luxe-bg: #0f172a;
-  --luxe-bg-elevated: #1e293b;
-  --luxe-bg-muted: #334155;
-  --luxe-fg: #f8fafc;
-  --luxe-fg-muted: #94a3b8;
-  --luxe-gold: #22d3ee;
-  --luxe-gold-muted: #06b6d4;
-  --luxe-border: rgba(34, 211, 238, 0.2);
-  --luxe-border-focus: rgba(34, 211, 238, 0.5);
-  --luxe-score-high: #34d399;
-  --luxe-score-mid: #fbbf24;
-  --luxe-score-low: #f87171;
+  /* Hacker terminal theme — phosphor green on near-black (dark only) */
+  color-scheme: dark;
+  --font-display: var(--font-mono);
+  --luxe-bg: #030805;
+  --luxe-bg-elevated: #07110a;
+  --luxe-bg-muted: #0c1d12;
+  --luxe-fg: #c6f7d0;
+  --luxe-fg-muted: #6fae80;
+  --luxe-gold: #00ff41;
+  --luxe-gold-muted: #00c932;
+  --luxe-border: rgba(0, 255, 65, 0.22);
+  --luxe-border-focus: rgba(0, 255, 65, 0.6);
+  --luxe-score-high: #00ff41;
+  --luxe-score-mid: #ffb000;
+  --luxe-score-low: #ff3b3b;
   /* RGB channels for Tailwind opacity modifiers (e.g. bg-luxe-score-low/15) */
-  --luxe-score-high-rgb: 52 211 153;
-  --luxe-score-mid-rgb: 251 191 36;
-  --luxe-score-low-rgb: 248 113 113;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --luxe-bg: #f8fafc;
-    --luxe-bg-elevated: #ffffff;
-    --luxe-bg-muted: #f1f5f9;
-    --luxe-fg: #0f172a;
-    --luxe-fg-muted: #64748b;
-    --luxe-gold: #0891b2;
-    --luxe-gold-muted: #0e7490;
-    --luxe-border: rgba(8, 145, 178, 0.25);
-    --luxe-border-focus: rgba(8, 145, 178, 0.5);
-    --luxe-score-high: #059669;
-    --luxe-score-mid: #d97706;
-    --luxe-score-low: #dc2626;
-    --luxe-score-high-rgb: 5 150 105;
-    --luxe-score-mid-rgb: 217 119 6;
-    --luxe-score-low-rgb: 220 38 38;
-  }
+  --luxe-score-high-rgb: 0 255 65;
+  --luxe-score-mid-rgb: 255 176 0;
+  --luxe-score-low-rgb: 255 59 59;
+  --luxe-glow: rgba(0, 255, 65, 0.35);
 }
 
 body {
   color: var(--luxe-fg);
   background: var(--luxe-bg);
+  text-shadow: 0 0 1px rgba(0, 255, 65, 0.25);
+}
+
+::selection {
+  background: var(--luxe-gold);
+  color: var(--luxe-bg);
+  text-shadow: none;
+}
+
+/* CRT scanlines + vignette over the whole site (purely decorative) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.18) 3px,
+      rgba(0, 0, 0, 0) 4px
+    ),
+    radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+/* Terminal-like focus ring */
+:focus-visible {
+  outline: 1px dashed var(--luxe-gold);
+  outline-offset: 2px;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--luxe-gold);
+}
+
+/* Global thin terminal scrollbar */
+* {
+  scrollbar-color: var(--luxe-gold-muted) var(--luxe-bg);
+  scrollbar-width: thin;
 }
 
 @layer utilities {
@@ -53,54 +79,46 @@ body {
   }
 }
 
-/* Title gradient animation */
+/* Title — phosphor text with periodic glitch */
 .title-gradient {
-  background: linear-gradient(
-    135deg,
-    var(--luxe-gold) 0%,
-    #a855f7 25%,
-    var(--luxe-gold) 50%,
-    #a855f7 75%,
-    var(--luxe-gold) 100%
-  );
-  background-size: 200% 200%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: gradient-shift 4s ease infinite;
+  position: relative;
+  color: var(--luxe-gold);
+  animation: flicker 6s steps(1) infinite;
 }
 
-@keyframes gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  92.5% { opacity: 0.6; transform: translateX(1px); }
+  93% { opacity: 1; transform: none; }
+  96% { opacity: 0.85; }
+  96.5% { opacity: 1; }
 }
 
 .title-glow {
   text-shadow:
-    0 0 20px rgba(34, 211, 238, 0.3),
-    0 0 40px rgba(168, 85, 247, 0.2);
+    0 0 6px var(--luxe-glow),
+    0 0 18px rgba(0, 255, 65, 0.25),
+    2px 0 0 rgba(255, 0, 80, 0.25),
+    -2px 0 0 rgba(0, 200, 255, 0.2);
 }
 
-@media (prefers-color-scheme: light) {
-  .title-gradient {
-    background: linear-gradient(
-      135deg,
-      #0891b2 0%,
-      #7c3aed 25%,
-      #0891b2 50%,
-      #7c3aed 75%,
-      #0891b2 100%
-    );
-    background-size: 200% 200%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .title-glow {
-    text-shadow:
-      0 0 20px rgba(8, 145, 178, 0.2),
-      0 0 40px rgba(124, 58, 237, 0.15);
-  }
+/* Blinking block cursor, e.g. <span class="terminal-cursor" /> */
+.terminal-cursor::after {
+  content: "\2588";
+  margin-left: 0.1em;
+  color: var(--luxe-gold);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Shell prompt prefix for headings, e.g. <h2 class="prompt"> */
+.prompt::before {
+  content: "> ";
+  color: var(--luxe-gold);
 }
 
 /* Luxe scrollbar */
@@ -110,31 +128,24 @@ body {
 }
 .preview-scroll::-webkit-scrollbar-track {
   background: var(--luxe-bg-muted);
-  border-radius: 4px;
+  border-radius: 0;
 }
 .preview-scroll::-webkit-scrollbar-thumb {
   background: var(--luxe-border);
-  border-radius: 4px;
+  border-radius: 0;
 }
 .preview-scroll::-webkit-scrollbar-thumb:hover {
   background: var(--luxe-gold);
 }
 
-/* Hero background — modern mesh gradient */
+/* Hero background — faint terminal grid */
 .hero-grid {
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34, 211, 238, 0.15), transparent),
-    radial-gradient(ellipse 60% 40% at 80% 50%, rgba(168, 85, 247, 0.08), transparent),
-    radial-gradient(ellipse 50% 50% at 20% 80%, rgba(34, 211, 238, 0.06), transparent);
-}
-
-@media (prefers-color-scheme: light) {
-  .hero-grid {
-    background:
-      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(8, 145, 178, 0.1), transparent),
-      radial-gradient(ellipse 60% 40% at 80% 50%, rgba(124, 58, 237, 0.06), transparent),
-      radial-gradient(ellipse 50% 50% at 20% 80%, rgba(8, 145, 178, 0.04), transparent);
-  }
+  background-image:
+    linear-gradient(rgba(0, 255, 65, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.05) 1px, transparent 1px),
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 255, 65, 0.12), transparent);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+  mask-image: linear-gradient(to bottom, black 0%, black 50%, transparent 100%);
 }
 
 /* Floating animation */
@@ -148,8 +159,8 @@ body {
 
 /* Pulse glow */
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(34, 211, 238, 0.1); }
-  50% { box-shadow: 0 0 40px rgba(34, 211, 238, 0.25); }
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 65, 0.1); }
+  50% { box-shadow: 0 0 40px rgba(0, 255, 65, 0.25); }
 }
 .animate-pulse-glow {
   animation: pulse-glow 3s ease-in-out infinite;
@@ -179,8 +190,8 @@ body {
 
 /* Code block styling */
 .code-block {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  border: 1px solid rgba(34, 211, 238, 0.15);
+  background: #000;
+  border: 1px solid var(--luxe-border);
 }
 
 /* Gradient border for feature cards */
@@ -189,14 +200,23 @@ body {
   transition: all 0.3s ease;
 }
 .feature-card:hover {
-  border-color: rgba(34, 211, 238, 0.4);
+  border-color: var(--luxe-gold);
   transform: translateY(-2px);
-  box-shadow: 0 8px 32px -8px rgba(34, 211, 238, 0.15);
+  box-shadow: 0 0 24px -6px var(--luxe-glow);
 }
 
 /* Section divider gradient */
 .section-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, var(--luxe-gold) 50%, transparent 100%);
-  opacity: 0.3;
+  background: repeating-linear-gradient(90deg, var(--luxe-gold) 0 6px, transparent 6px 12px);
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-gradient,
+  .terminal-cursor::after,
+  .animate-float,
+  .animate-pulse-glow {
+    animation: none;
+  }
 }

@@ -9,9 +9,10 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "Georgia", "serif"],
-        mono: ["var(--font-mono)", "monospace"],
+        // Hacker theme: monospace everywhere
+        sans: ["var(--font-sans)", "ui-monospace", "monospace"],
+        display: ["var(--font-display)", "ui-monospace", "monospace"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       colors: {
         luxe: {
@@ -30,10 +31,21 @@ const config: Config = {
           "score-low": "rgb(var(--luxe-score-low-rgb) / <alpha-value>)",
         },
       },
+      // Hard terminal edges: squash the rounded corners used across the UI
+      // (rounded-full is kept for dots, spinners and avatars).
+      borderRadius: {
+        sm: "0px",
+        DEFAULT: "1px",
+        md: "2px",
+        lg: "2px",
+        xl: "2px",
+        "2xl": "3px",
+        "3xl": "3px",
+      },
       boxShadow: {
-        luxe: "0 4px 24px -4px rgba(0,0,0,0.2), 0 0 0 1px rgba(34,211,238,0.08)",
-        "luxe-lg": "0 24px 48px -12px rgba(0,0,0,0.25), 0 0 0 1px rgba(34,211,238,0.1)",
-        "luxe-glow": "0 0 40px -8px rgba(34,211,238,0.15)",
+        luxe: "0 0 0 1px rgba(0,255,65,0.12), 0 0 18px -8px rgba(0,255,65,0.35)",
+        "luxe-lg": "0 0 0 1px rgba(0,255,65,0.18), 0 0 32px -10px rgba(0,255,65,0.45)",
+        "luxe-glow": "0 0 40px -8px rgba(0,255,65,0.35)",
       },
       animation: {
         "shimmer": "shimmer 1.5s ease-in-out infinite",

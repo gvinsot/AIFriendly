@@ -23,8 +23,9 @@ export function DashboardNav({ user }: DashboardNavProps) {
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
         <div className="flex items-center gap-8">
           <Link href="/" className="font-display text-xl font-bold tracking-tight" title={`v${process.env.APP_VERSION}`}>
+            <span className="text-luxe-fg-muted">&gt;_</span>
             <span className="title-gradient title-glow">AI</span>
-            <span className="text-luxe-fg"> Friendly</span>
+            <span className="text-luxe-fg">Friendly</span>
           </Link>
           <nav className="flex items-center gap-1">
             <NavLink href="/dashboard" active={pathname === "/dashboard" || pathname.startsWith("/dashboard/sites")}>

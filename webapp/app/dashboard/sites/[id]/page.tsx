@@ -224,8 +224,8 @@ function LineChart({
             return (
               <g key={i}>
                 <line x1={pad.left} y1={y} x2={w - pad.right} y2={y}
-                  stroke="#374151" strokeWidth="0.5" strokeDasharray={i === 0 ? "0" : "3,3"} opacity="0.4" />
-                <text x={pad.left - 8} y={y + 3} textAnchor="end" fontSize="9" fill="#9CA3AF">
+                  stroke="rgba(0,255,65,0.35)" strokeWidth="0.5" strokeDasharray={i === 0 ? "0" : "3,3"} opacity="0.4" />
+                <text x={pad.left - 8} y={y + 3} textAnchor="end" fontSize="9" fill="#6fae80">
                   {formatY(val)}
                 </text>
               </g>
@@ -256,7 +256,7 @@ function LineChart({
                     {hovered?.si === si && hovered?.pi === pi && (
                       <g>
                         <rect x={p.x - 55} y={p.y - 30} width="110" height="20" rx="4"
-                          fill="#1F2937" stroke="#374151" strokeWidth="0.5" />
+                          fill="#07110a" stroke="rgba(0,255,65,0.35)" strokeWidth="0.5" />
                         <text x={p.x} y={p.y - 16} textAnchor="middle" fontSize="9" fill={s.color} fontWeight="600">
                           {formatY(p.value)} — {new Date(p.date).toLocaleDateString(dateLocale, { day: "numeric", month: "short" })}
                         </text>
@@ -276,7 +276,7 @@ function LineChart({
             return idxs.map(i => {
               const x = pad.left + (d.length === 1 ? cw / 2 : (i / (d.length - 1)) * cw);
               return (
-                <text key={i} x={x} y={h - 5} textAnchor="middle" fontSize="8" fill="#9CA3AF">
+                <text key={i} x={x} y={h - 5} textAnchor="middle" fontSize="8" fill="#6fae80">
                   {new Date(d[i].date).toLocaleDateString(dateLocale, { day: "numeric", month: "short" })}
                 </text>
               );

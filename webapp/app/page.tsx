@@ -160,13 +160,14 @@ export default function Home() {
     <div className="min-h-screen bg-luxe-bg">
       {/* Background effects */}
       <div className="fixed inset-0 hero-grid pointer-events-none" aria-hidden />
-      <div className="fixed inset-0 bg-gradient-to-b from-[rgba(34,211,238,0.06)] via-transparent to-transparent pointer-events-none" aria-hidden />
+      <div className="fixed inset-0 bg-gradient-to-b from-[rgba(0,255,65,0.05)] via-transparent to-transparent pointer-events-none" aria-hidden />
 
       {/* ─── NAV ─── */}
       <nav className="relative z-50 border-b border-luxe-border bg-luxe-bg-elevated/80 backdrop-blur-sm">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <span className="font-display text-2xl font-bold tracking-tight">
+              <span className="text-luxe-fg-muted">&gt;_</span>
               <span className="title-gradient title-glow">AI</span>
               <span className="text-luxe-fg">Friendly</span>
             </span>
@@ -194,7 +195,7 @@ export default function Home() {
         <div className="max-w-4xl mx-auto px-6 text-center">
 
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-luxe-fg leading-[1.1] mb-6 animate-fade-in-up animation-delay-100">
-            <span className="title-gradient title-glow">{t.home.heroHeadline}</span>
+            <span className="title-gradient title-glow terminal-cursor">{t.home.heroHeadline}</span>
           </h1>
 
           <p className="text-lg sm:text-xl text-luxe-fg-muted max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-in-up animation-delay-200">
@@ -410,9 +411,9 @@ export default function Home() {
 {"{"}{"\n"}
 {"  "}<span className="text-luxe-gold">&quot;mcpServers&quot;</span>: {"{"}{"\n"}
 {"    "}<span className="text-luxe-gold">&quot;aifriendly&quot;</span>: {"{"}{"\n"}
-{"      "}<span className="text-[#a855f7]">&quot;url&quot;</span>: <span className="text-luxe-score-high">&quot;https://mcp.aifriendly.eu/mcp&quot;</span>,{"\n"}
-{"      "}<span className="text-[#a855f7]">&quot;headers&quot;</span>: {"{"}{"\n"}
-{"        "}<span className="text-[#a855f7]">&quot;x-api-key&quot;</span>: <span className="text-luxe-score-mid">&quot;your-api-key&quot;</span>{"\n"}
+{"      "}<span className="text-luxe-fg">&quot;url&quot;</span>: <span className="text-luxe-score-high">&quot;https://mcp.aifriendly.eu/mcp&quot;</span>,{"\n"}
+{"      "}<span className="text-luxe-fg">&quot;headers&quot;</span>: {"{"}{"\n"}
+{"        "}<span className="text-luxe-fg">&quot;x-api-key&quot;</span>: <span className="text-luxe-score-mid">&quot;your-api-key&quot;</span>{"\n"}
 {"      }"}{"\n"}
 {"    }"}{"\n"}
 {"  }"}{"\n"}
