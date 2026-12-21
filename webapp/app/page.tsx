@@ -160,7 +160,7 @@ export default function Home() {
     <div className="min-h-screen bg-luxe-bg">
       {/* Background effects */}
       <div className="fixed inset-0 hero-grid pointer-events-none" aria-hidden />
-      <div className="fixed inset-0 bg-gradient-to-b from-[rgba(0,255,65,0.05)] via-transparent to-transparent pointer-events-none" aria-hidden />
+      <div className="fixed inset-0 bg-gradient-to-b from-[rgba(92,207,143,0.03)] via-transparent to-transparent pointer-events-none" aria-hidden />
 
       {/* ─── NAV ─── */}
       <nav className="relative z-50 border-b border-luxe-border bg-luxe-bg-elevated/80 backdrop-blur-sm">
@@ -168,7 +168,7 @@ export default function Home() {
           <Link href="/" className="flex items-center gap-2">
             <span className="font-display text-2xl font-bold tracking-tight">
               <span className="text-luxe-fg-muted">&gt;_</span>
-              <span className="title-gradient title-glow">AI</span>
+              <span className="text-luxe-gold">AI</span>
               <span className="text-luxe-fg">Friendly</span>
             </span>
           </Link>
@@ -409,11 +409,11 @@ export default function Home() {
               <pre className="text-luxe-fg-muted leading-relaxed">
 <span className="text-luxe-fg-muted/60">{t.home.mcpCodeComment}</span>{"\n"}
 {"{"}{"\n"}
-{"  "}<span className="text-luxe-gold">&quot;mcpServers&quot;</span>: {"{"}{"\n"}
-{"    "}<span className="text-luxe-gold">&quot;aifriendly&quot;</span>: {"{"}{"\n"}
-{"      "}<span className="text-luxe-fg">&quot;url&quot;</span>: <span className="text-luxe-score-high">&quot;https://mcp.aifriendly.eu/mcp&quot;</span>,{"\n"}
-{"      "}<span className="text-luxe-fg">&quot;headers&quot;</span>: {"{"}{"\n"}
-{"        "}<span className="text-luxe-fg">&quot;x-api-key&quot;</span>: <span className="text-luxe-score-mid">&quot;your-api-key&quot;</span>{"\n"}
+{"  "}<span className="text-luxe-fg">&quot;mcpServers&quot;</span>: {"{"}{"\n"}
+{"    "}<span className="text-luxe-fg">&quot;aifriendly&quot;</span>: {"{"}{"\n"}
+{"      "}<span className="text-luxe-fg-muted">&quot;url&quot;</span>: <span className="text-luxe-score-high">&quot;https://mcp.aifriendly.eu/mcp&quot;</span>,{"\n"}
+{"      "}<span className="text-luxe-fg-muted">&quot;headers&quot;</span>: {"{"}{"\n"}
+{"        "}<span className="text-luxe-fg-muted">&quot;x-api-key&quot;</span>: <span className="text-luxe-score-mid">&quot;your-api-key&quot;</span>{"\n"}
 {"      }"}{"\n"}
 {"    }"}{"\n"}
 {"  }"}{"\n"}
@@ -474,7 +474,7 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
               <span className="font-display text-xl font-bold tracking-tight">
-                <span className="title-gradient">AI</span>
+                <span className="text-luxe-gold">AI</span>
                 <span className="text-luxe-fg">Friendly</span>
               </span>
               <p className="text-sm text-luxe-fg-muted mt-1">{t.home.footerTool}</p>

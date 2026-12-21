@@ -17,7 +17,7 @@ function SignInContent() {
       <div className="w-full max-w-sm">
         <div className="text-center mb-10">
           <h1 className="font-display text-3xl font-bold tracking-tight">
-            <span className="title-gradient title-glow">AI</span>
+            <span className="text-luxe-gold">AI</span>
             <span className="text-luxe-fg"> Friendly</span>
           </h1>
           <p className="text-luxe-fg-muted mt-2 text-sm">

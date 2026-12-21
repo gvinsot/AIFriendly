@@ -124,7 +124,7 @@ function SubscribeContent() {
 
       <div className="rounded-2xl bg-luxe-bg-elevated border border-luxe-border shadow-luxe p-8 space-y-6">
         <div>
-          <div className="text-4xl font-bold text-luxe-gold">10 €</div>
+          <div className="text-4xl font-bold text-luxe-fg">10 €</div>
           <div className="text-sm text-luxe-fg-muted mt-1">
             {t.subscribe.perMonth}
           </div>

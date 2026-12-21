@@ -224,8 +224,8 @@ function LineChart({
             return (
               <g key={i}>
                 <line x1={pad.left} y1={y} x2={w - pad.right} y2={y}
-                  stroke="rgba(0,255,65,0.35)" strokeWidth="0.5" strokeDasharray={i === 0 ? "0" : "3,3"} opacity="0.4" />
-                <text x={pad.left - 8} y={y + 3} textAnchor="end" fontSize="9" fill="#6fae80">
+                  stroke="rgba(255,255,255,0.35)" strokeWidth="0.5" strokeDasharray={i === 0 ? "0" : "3,3"} opacity="0.4" />
+                <text x={pad.left - 8} y={y + 3} textAnchor="end" fontSize="9" fill="#8b938e">
                   {formatY(val)}
                 </text>
               </g>
@@ -256,7 +256,7 @@ function LineChart({
                     {hovered?.si === si && hovered?.pi === pi && (
                       <g>
                         <rect x={p.x - 55} y={p.y - 30} width="110" height="20" rx="4"
-                          fill="#07110a" stroke="rgba(0,255,65,0.35)" strokeWidth="0.5" />
+                          fill="#131615" stroke="rgba(255,255,255,0.15)" strokeWidth="0.5" />
                         <text x={p.x} y={p.y - 16} textAnchor="middle" fontSize="9" fill={s.color} fontWeight="600">
                           {formatY(p.value)} — {new Date(p.date).toLocaleDateString(dateLocale, { day: "numeric", month: "short" })}
                         </text>
@@ -276,7 +276,7 @@ function LineChart({
             return idxs.map(i => {
               const x = pad.left + (d.length === 1 ? cw / 2 : (i / (d.length - 1)) * cw);
               return (
-                <text key={i} x={x} y={h - 5} textAnchor="middle" fontSize="8" fill="#6fae80">
+                <text key={i} x={x} y={h - 5} textAnchor="middle" fontSize="8" fill="#8b938e">
                   {new Date(d[i].date).toLocaleDateString(dateLocale, { day: "numeric", month: "short" })}
                 </text>
               );
@@ -907,7 +907,7 @@ function SecurityTab({ scans, selectedScan, scanning, loadingDetail, onScan, onV
                                       <span className="text-luxe-fg">{ct.name}</span>
                                       <span className="text-luxe-fg-muted ml-2">— {ct.value}</span>
                                       {ct.deduction > 0 && <span className="text-xs text-luxe-score-low ml-1">(-{ct.deduction})</span>}
-                                      {ct.recommendation && <p className="text-xs text-luxe-gold mt-0.5">{ct.recommendation}</p>}
+                                      {ct.recommendation && <p className="text-xs text-luxe-fg-muted mt-0.5">{ct.recommendation}</p>}
                                     </div>
                                   </li>
                                 ))}
@@ -1077,11 +1077,11 @@ function AiPentestHistory({ pentests, selectedPentest, loadingDetail, onViewPent
                                       <div className="flex-1">
                                         <p className="text-luxe-fg font-medium">{f.title}</p>
                                         {f.verification && (
-                                          <p className="text-xs text-luxe-gold mt-1">{f.verification === "confirmed" ? t.siteDetail.security.aiConfirmed : t.siteDetail.security.aiHypothesis}</p>
+                                          <p className="text-xs text-luxe-fg-muted mt-1">{f.verification === "confirmed" ? t.siteDetail.security.aiConfirmed : t.siteDetail.security.aiHypothesis}</p>
                                         )}
                                         {f.description && <p className="text-xs text-luxe-fg-muted mt-0.5">{f.description}</p>}
                                         {f.recommendation && (
-                                          <p className="text-xs text-luxe-gold mt-0.5">
+                                          <p className="text-xs text-luxe-fg-muted mt-0.5">
                                             {t.siteDetail.security.aiPentestRecommendation} : {f.recommendation}
                                           </p>
                                         )}
@@ -1090,7 +1090,7 @@ function AiPentestHistory({ pentests, selectedPentest, loadingDetail, onViewPent
                                             <p className="text-luxe-fg">{t.siteDetail.security.aiEvidence} {e.id} · HTTP {e.status}</p>
                                             <code className="block break-all text-luxe-fg-muted">{e.url}</code>
                                             <code className="block break-all text-luxe-fg-muted">{e.sample}</code>
-                                            <p className="text-luxe-gold">{e.comparison === "additional" ? t.siteDetail.security.aiAdditional : e.comparison === "already_reported" ? t.siteDetail.security.aiAlreadyReported : t.siteDetail.security.aiNotCompared}</p>
+                                            <p className="text-luxe-fg-muted">{e.comparison === "additional" ? t.siteDetail.security.aiAdditional : e.comparison === "already_reported" ? t.siteDetail.security.aiAlreadyReported : t.siteDetail.security.aiNotCompared}</p>
                                           </div>
                                         ))}
                                       </div>

@@ -432,7 +432,7 @@ function ScoreRing({ score }: { score: number }) {
   const r = 18;
   const circ = 2 * Math.PI * r;
   const offset = circ - (pct / 100) * circ;
-  const color = score >= 7 ? "#00ff41" : score >= 4 ? "#ffb000" : "#ff3b3b";
+  const color = score >= 7 ? "#5ccf8f" : score >= 4 ? "#e8b04a" : "#ec6a6a";
 
   return (
     <div className="relative size-12 shrink-0">

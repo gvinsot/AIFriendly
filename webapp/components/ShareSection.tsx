@@ -56,7 +56,7 @@ export function ShareSection({ result }: ShareSectionProps) {
           href={twitterUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-luxe-border bg-luxe-bg-muted hover:border-luxe-gold hover:bg-[rgba(0,255,65,0.08)] text-luxe-fg-muted hover:text-luxe-gold transition-all duration-200"
+          className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-luxe-border bg-luxe-bg-muted hover:border-luxe-gold hover:bg-[rgba(92,207,143,0.08)] text-luxe-fg-muted hover:text-luxe-gold transition-all duration-200"
           aria-label={t.shareSection.shareOnX}
         >
           <XIcon />
@@ -65,7 +65,7 @@ export function ShareSection({ result }: ShareSectionProps) {
           href={linkedInUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-luxe-border bg-luxe-bg-muted hover:border-luxe-gold hover:bg-[rgba(0,255,65,0.08)] text-luxe-fg-muted hover:text-luxe-gold transition-all duration-200"
+          className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-luxe-border bg-luxe-bg-muted hover:border-luxe-gold hover:bg-[rgba(92,207,143,0.08)] text-luxe-fg-muted hover:text-luxe-gold transition-all duration-200"
           aria-label={t.shareSection.shareOnLinkedIn}
         >
           <LinkedInIcon />
@@ -74,7 +74,7 @@ export function ShareSection({ result }: ShareSectionProps) {
           href={facebookUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-luxe-border bg-luxe-bg-muted hover:border-luxe-gold hover:bg-[rgba(0,255,65,0.08)] text-luxe-fg-muted hover:text-luxe-gold transition-all duration-200"
+          className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-luxe-border bg-luxe-bg-muted hover:border-luxe-gold hover:bg-[rgba(92,207,143,0.08)] text-luxe-fg-muted hover:text-luxe-gold transition-all duration-200"
           aria-label={t.shareSection.shareOnFacebook}
         >
           <FacebookIcon />
@@ -83,7 +83,7 @@ export function ShareSection({ result }: ShareSectionProps) {
           <button
             type="button"
             onClick={handleShareNative}
-            className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-luxe-border bg-luxe-bg-muted hover:border-luxe-gold hover:bg-[rgba(0,255,65,0.08)] text-luxe-fg-muted hover:text-luxe-gold transition-all duration-200"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-luxe-border bg-luxe-bg-muted hover:border-luxe-gold hover:bg-[rgba(92,207,143,0.08)] text-luxe-fg-muted hover:text-luxe-gold transition-all duration-200"
             aria-label={t.shareSection.shareNative}
           >
             <ShareIcon />
@@ -92,7 +92,7 @@ export function ShareSection({ result }: ShareSectionProps) {
         <button
           type="button"
           onClick={handleCopyLink}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-luxe-border bg-luxe-bg-muted hover:border-luxe-gold hover:bg-[rgba(0,255,65,0.08)] text-luxe-fg-muted hover:text-luxe-gold text-sm transition-all duration-200"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-luxe-border bg-luxe-bg-muted hover:border-luxe-gold hover:bg-[rgba(92,207,143,0.08)] text-luxe-fg-muted hover:text-luxe-gold text-sm transition-all duration-200"
           aria-label={t.shareSection.copyLink}
         >
           {copied ? (
