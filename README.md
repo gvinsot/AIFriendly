@@ -75,6 +75,20 @@ docker compose -f docker-compose.swarm.yml push
 
 Déploiement en stack : s'assurer que les variables (ex. `TRAEFIK_HOST`) sont exportées ou que le fichier est pré-traité (ex. `docker compose -f docker-compose.swarm.yml config` puis `docker stack deploy -c - ia-friendly`), car `docker stack deploy` ne charge pas `.env` automatiquement.
 
+## Mesure d'audience
+
+Le site de production utilise Umami (`stats.methodinfo.fr`). La QA et le développement local
+n'envoient rien. Événements et source des visites : voir [SPECIFICATIONS.md](SPECIFICATIONS.md), section 10.4.
+
+Pour exclure son propre navigateur, ouvrir https://aifriendly.eu, puis saisir dans la console (F12) :
+
+```js
+localStorage.setItem("umami.disabled", "1");
+```
+
+Le réglage vaut pour ce navigateur et ce domaine. Pour l'annuler : `localStorage.removeItem("umami.disabled")`.
+L'événement `paiement`, envoyé par le serveur, n'est pas concerné.
+
 ## API
 
 Les parcours de scan standard et avancé, les outils de lecture de l'agent, les

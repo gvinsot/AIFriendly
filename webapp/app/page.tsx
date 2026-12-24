@@ -6,6 +6,7 @@ import type { AnalysisResult, Improvement } from "@/lib/types";
 import { ShareSection } from "@/components/ShareSection";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useI18n } from "@/lib/i18n/context";
+import { trackEvent } from "@/lib/analytics";
 
 /* ── Icon components ────────────────────────────────────── */
 function IconSignal() {
@@ -124,6 +125,11 @@ export default function Home() {
     if (sharedUrl) setUrl(decodeURIComponent(sharedUrl));
   }, []);
 
+  // Après le rendu : l'événement ne part que si le résultat est affiché.
+  useEffect(() => {
+    if (result) trackEvent("analyse_reussie");
+  }, [result]);
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
@@ -137,6 +143,7 @@ export default function Home() {
     if (!/^https?:\/\//i.test(toFetch)) toFetch = `https://${toFetch}`;
     setUrl(toFetch);
     setLoading(true);
+    trackEvent("analyse_lancee");
     try {
       const res = await fetch("/api/analyze", {
         method: "POST",
@@ -299,6 +306,7 @@ export default function Home() {
             <p className="text-luxe-fg-muted text-sm max-w-md mx-auto">{t.home.detailsCta}</p>
             <a
               href="/auth/signin"
+              onClick={() => trackEvent("clic_abonnement")}
               className="inline-block rounded-lg bg-luxe-gold px-6 py-3 text-sm font-semibold text-luxe-bg hover:opacity-90 transition-opacity"
             >
               {t.home.detailsCtaButton}

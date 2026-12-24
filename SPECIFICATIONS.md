@@ -46,7 +46,7 @@ Chaque dimension fournit un **score sur 10**, des détails consultables au clic,
 | Authentification | NextAuth.js v5 (beta) | 5.0.0-beta.30 |
 | Registry | registry.methodinfo.fr | — |
 | Reverse proxy | Traefik v3 + Coraza WAF | — |
-| Analytics | Matomo (self-hosted) | — |
+| Analytics | Umami (self-hosted) | — |
 | Déploiement | Docker Swarm | — |
 
 ---
@@ -59,7 +59,7 @@ Chaque dimension fournit un **score sur 10**, des détails consultables au clic,
 AIFriendly/
 ├── app/
 │   ├── page.tsx                    # Page d'accueil (analyse publique)
-│   ├── layout.tsx                  # Layout racine (fonts, metadata, Matomo)
+│   ├── layout.tsx                  # Layout racine (fonts, metadata, Umami)
 │   ├── globals.css                 # Variables CSS, thème dark/light
 │   ├── auth/signin/page.tsx        # Page de connexion OAuth
 │   ├── dashboard/
@@ -495,9 +495,25 @@ Représentation structurée comprenant :
 
 ### 10.4 Analytics
 
-- Matomo self-hosted sur `stats.methodinfo.fr`
-- Site ID : 2
-- Cookie domain : `*.aifriendly.eu`
+- Umami self-hosted sur `stats.methodinfo.fr`, sans cookie
+- Website ID : `063592ae-a343-451c-bba0-29573870e642`
+- Mesure limitée à `aifriendly.eu` (`data-domains`) : la QA n'envoie rien
+
+| Événement | Déclencheur |
+|-----------|-------------|
+| `analyse_lancee` | Envoi du formulaire d'accueil |
+| `analyse_reussie` | Résultat affiché |
+| `clic_abonnement` | Clic vers l'inscription depuis le résultat |
+| `checkout_ouvert` | Session Stripe créée |
+| `paiement` | Webhook `checkout.session.completed` avec `payment_status = paid` (envoi serveur) |
+
+- **Source** : `utm_source`, `utm_medium`, `utm_campaign`, `referrer_domain` et `landing_page` sont
+  gardés en `sessionStorage`, validés côté serveur, puis ajoutés aux metadata de la session Checkout
+  et de l'abonnement Stripe. L'événement `paiement` les reprend.
+- **Idempotence** : la table `TrackedPayment` garantit un seul `paiement` par session Checkout.
+  Si Umami est en panne à cet instant, l'événement est perdu (erreur `[Umami]` dans les logs).
+- **Vie privée** : adresses nettoyées avant envoi (seuls les `utm_*` restent, les identifiants de
+  site sont masqués). Aucun email, nom, identifiant utilisateur ni URL analysée n'est transmis.
 
 ---
 

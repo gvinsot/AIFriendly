@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, JetBrains_Mono } from "next/font/google";
-import Script from "next/script";
+import { Analytics } from "@/components/Analytics";
 import { I18nProvider } from "@/lib/i18n/context";
 import "./globals.css";
 
@@ -61,33 +61,7 @@ export default function RootLayout({
           {children}
         </I18nProvider>
 
-        {/* Matomo Analytics */}
-        <Script id="matomo" strategy="afterInteractive">
-          {`
-            var _paq = window._paq = window._paq || [];
-            _paq.push(["setDocumentTitle", document.domain + "/" + document.title]);
-            _paq.push(["setCookieDomain", "*.aifriendly.eu"]);
-            _paq.push(['trackPageView']);
-            _paq.push(['enableLinkTracking']);
-            (function() {
-              var u="https://stats.methodinfo.fr/";
-              _paq.push(['setTrackerUrl', u+'matomo.php']);
-              _paq.push(['setSiteId', '2']);
-              var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-              g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
-            })();
-          `}
-        </Script>
-        <noscript>
-          <p>
-            <img
-              referrerPolicy="no-referrer-when-downgrade"
-              src="https://stats.methodinfo.fr/matomo.php?idsite=2&amp;rec=1"
-              style={{border: 0}}
-              alt=""
-            />
-          </p>
-        </noscript>
+        <Analytics />
       </body>
     </html>
   );

@@ -4,6 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useI18n } from "@/lib/i18n/context";
+import { trackEvent } from "@/lib/analytics";
+import { readAttribution } from "@/lib/attribution";
 
 function SubscribeContent() {
   const searchParams = useSearchParams();
@@ -45,9 +47,14 @@ function SubscribeContent() {
   const handleCheckout = async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/stripe/checkout", { method: "POST" });
+      const res = await fetch("/api/stripe/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ attribution: readAttribution() }),
+      });
       const data = await res.json();
       if (data.url) {
+        trackEvent("checkout_ouvert");
         window.location.href = data.url;
       }
     } finally {

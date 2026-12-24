@@ -176,3 +176,9 @@ model AiPentestScan {
   @@index([siteId, createdAt])
   @@index([status])
 }
+
+// Paiements déjà comptés dans Umami (idempotence du webhook Stripe).
+model TrackedPayment {
+  checkoutSessionId String   @id
+  createdAt         DateTime @default(now())
+}

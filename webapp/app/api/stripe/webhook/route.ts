@@ -1,5 +1,7 @@
 import { getStripe } from "@/lib/stripe";
 import { prisma } from "@/lib/prisma";
+import { getBaseUrl } from "@/lib/base-url";
+import { trackPayment } from "@/lib/payment-tracking";
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 
@@ -48,6 +50,9 @@ export async function POST(req: NextRequest) {
           });
           console.log(`[Stripe Webhook] User updated for customer ${session.customer}`);
         }
+        // En dernier : si la mise à jour ci-dessus échoue, Stripe rejoue le
+        // webhook et le paiement n'est compté qu'une fois l'abonnement actif.
+        await trackPayment(prisma, session, await getBaseUrl());
         break;
       }
 

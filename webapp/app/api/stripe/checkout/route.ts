@@ -2,9 +2,11 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { getStripe, PRICE_ID } from "@/lib/stripe";
 import { getBaseUrl } from "@/lib/base-url";
+import { readJsonObject } from "@/lib/api-auth";
+import { sanitizeAttribution } from "@/lib/attribution";
 import { NextResponse } from "next/server";
 
-export async function POST() {
+export async function POST(req: Request) {
   const stripe = getStripe();
   const session = await auth();
   if (!session?.user?.id) {
@@ -36,10 +38,15 @@ export async function POST() {
 
   const baseUrl = await getBaseUrl();
 
+  // Source de la visite, validée ici ; un corps absent ou invalide donne {}.
+  const metadata = sanitizeAttribution((await readJsonObject(req))?.attribution);
+
   const checkoutSession = await stripe.checkout.sessions.create({
     customer: customerId,
     line_items: [{ price: PRICE_ID, quantity: 1 }],
     mode: "subscription",
+    metadata,
+    subscription_data: { metadata },
     success_url: `${baseUrl}/dashboard/subscribe?success=true&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${baseUrl}/dashboard/subscribe?canceled=true`,
   });
