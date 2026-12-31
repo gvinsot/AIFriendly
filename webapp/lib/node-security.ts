@@ -1,8 +1,11 @@
 /**
- * Durcissement du runtime Node.js face à CVE-2026-111497 ("Node2Shell").
+ * Durcissement du runtime Node.js.
  *
- * La faille est une écriture hors limites dans le décodeur Brotli embarqué par
- * Node.js (node:zlib), déclenchable par un flux Brotli malformé. Elle est
+ * CVE-2026-143945 affecte JSON.parse() dans Node.js 26 avant la version
+ * 26.15.1. Les branches 22 et 24 ne sont pas concernées.
+ *
+ * CVE-2026-111497 ("Node2Shell") est une écriture hors limites dans le
+ * décodeur Brotli de Node.js (node:zlib) déclenchée par un flux malformé. Elle est
  * corrigée dans Node.js 22.23.4, 24.22.1 et 26.12.1. Les branches 20.x, 23.x
  * et 25.x sont en fin de vie et ne seront PAS corrigées.
  *
@@ -26,15 +29,15 @@
 const PATCHED_VERSIONS: Record<number, [number, number]> = {
   22: [23, 4],
   24: [22, 1],
-  26: [12, 1],
+  26: [15, 1],
 };
 
 /**
- * Indique si une version de Node.js (ex. "v24.22.1") contient les correctifs
- * de la release sécurité du 21/10/2026 (CVE-2026-111497 et suivantes). Les branches EOL (≤ 21, 23, 25) sont considérées vulnérables.
+ * Vérifie les seuils de sécurité des versions stables de Node.js.
+ * Les branches en fin de vie (≤ 21, 23, 25) sont refusées.
  */
 export function isNodeVersionPatched(version: string): boolean {
-  const match = /^v?(\d+)\.(\d+)\.(\d+)/.exec(version);
+  const match = /^v?(\d+)\.(\d+)\.(\d+)$/.exec(version);
   if (!match) return false;
   const [major, minor, patch] = match.slice(1).map(Number);
 
@@ -55,9 +58,9 @@ export function assertPatchedNodeRuntime(service: string): void {
   if (isNodeVersionPatched(process.version)) return;
 
   const message =
-    `[${service}] Node.js ${process.version} est vulnérable à CVE-2026-111497 (Node2Shell, RCE via Brotli) ` +
-    "et aux autres CVE de la release sécurité Node.js du 21/10/2026. " +
-    "Mettez à jour vers Node.js >= 22.23.4, 24.22.1 ou 26.12.1.";
+    `[${service}] Node.js ${process.version} ne satisfait pas aux exigences de sécurité ` +
+    "(CVE-2026-111497 et, pour Node.js 26, CVE-2026-143945). " +
+    "Utilisez au minimum la version stable 22.23.4, 24.22.1 ou 26.15.1 selon la branche.";
 
   if (process.env.NODE_ENV === "production" && process.env.ALLOW_VULNERABLE_NODE !== "1") {
     console.error(message);
