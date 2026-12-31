@@ -164,6 +164,16 @@ services:
         constraints:
           - node.labels.gpu == none
 
+  # PulsarCD exécute ce service à la demande, hors des réplicas Swarm.
+  test:
+    image: registry.methodinfo.fr/ai-friendly-test:latest
+    build:
+      context: ..
+      dockerfile: webapp/Dockerfile
+      target: test
+    deploy:
+      replicas: 0
+
 networks:
   proxy:
     external: true

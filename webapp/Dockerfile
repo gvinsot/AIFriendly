@@ -13,6 +13,13 @@ COPY prisma/schema.prisma ./prisma/schema.prisma
 RUN npm ci
 RUN npx prisma generate
 
+# Cible CI uniquement : le test HTTPS génère un certificat local avec OpenSSL.
+FROM deps AS test
+RUN apk add --no-cache openssl
+COPY webapp/ .
+USER node
+CMD ["npm", "test"]
+
 # Étape 2: build Next.js (standalone)
 FROM base AS builder
 WORKDIR /app
